@@ -4,7 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>IMCBOTS-Infinity</title>
-    <link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@300;700&display=swap" rel="stylesheet">
+    <!-- Added Cinzel font alongside Lexend Deca -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Lexend+Deca:wght@300;700&display=swap" rel="stylesheet">
+    <!-- Added Tailwind CSS so the mission card classes render -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cinzel: ['Cinzel', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
     
     <style>
         body {
@@ -42,7 +56,9 @@
             
             text-transform: uppercase;
             text-align: center;
-            margin-bottom: 40px;
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 25px 0 35px 0;
         }
 
         /* --- BIOGRAPHY CONTAINERS --- */
@@ -77,48 +93,48 @@
         .botuse-header { color:#058743; font-weight: bold; font-size: 1.2rem; }
         .botuse-content { display: none; text-align: left; margin-top: 15px; border-top: 1px solid #228B22; padding-top: 10px; }       
 
-    /* ---- BOTS USAGE, CRITERIA & TIMEFRAMES ZOOM CONTAINERS ------*/
-    .image-zoom-wrapper {
-        position: relative;
-        margin-top: 20px;
-        width: 100%;
-        max-width: 800px; 
-        margin-left: auto;
-        margin-right: auto;
-    }
-    
-    .criteria-container {
-        background: #011508;
-        border-radius: 15px;
-        border: 1px solid #058743;
-        width: 100%;
-        height: 300px;
-        overflow: auto; 
-    }   
-    
-    .crtr {
-        width: 100%;
-        height: auto;
-        min-width: 100%;
-        transition: width 0.3s ease;
-        display: block; 
-    }
-    
-    /* Zoom Buttons Styling */
-    .zoom-controls {
-        position: absolute;
-        top: 10px;
-        right: 20px;
-        display: flex;
-        gap: 8px;
-        z-index: 10;
-    }
-    
-    .zoom-controls button:hover {
-        background-color: #058743;
-        color: white;
-    }
+        /* ---- BOTS USAGE, CRITERIA & TIMEFRAMES ZOOM CONTAINERS ------*/
+        .image-zoom-wrapper {
+            position: relative;
+            margin-top: 20px;
+            width: 100%;
+            max-width: 800px; 
+            margin-left: auto;
+            margin-right: auto;
+        }
         
+        .criteria-container {
+            background: #011508;
+            border-radius: 15px;
+            border: 1px solid #058743;
+            width: 100%;
+            height: 300px;
+            overflow: auto; 
+        }   
+        
+        .crtr {
+            width: 100%;
+            height: auto;
+            min-width: 100%;
+            transition: width 0.3s ease;
+            display: block; 
+        }
+        
+        /* Zoom Buttons Styling */
+        .zoom-controls {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            display: flex;
+            gap: 8px;
+            z-index: 10;
+        }
+        
+        .zoom-controls button:hover {
+            background-color: #058743;
+            color: white;
+        }
+            
         /* --- BOTS' BATTLE --- */
         #battle {
             position: relative; 
@@ -147,7 +163,7 @@
             z-index: 1;
         }
         /* ----Bots Purpose Msg---- */
-         .glass-card {
+        .glass-card {
             background: rgba(10, 15, 12, 0.55);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
@@ -328,7 +344,6 @@
         .node-kng .scale-circle { animation-delay: 8.0s; }
         .node-pgtry .scale-circle { animation-delay: 8.5s; }
         .node-pls .scale-circle { animation-delay: 9.0s; }
-        
 
         /* Unique Bot Colors */
         .node-sa .scale-label { color: #39FF14; }
@@ -372,57 +387,11 @@
         .node-beam .scale-label { color: #FFFF00; }
         .node-beam .scale-circle { background-color: #FFFF00; color: #FFFF00; }         
         
-        
-        .final-container { text-align: center; margin: 40px 0; }
-        .IMC-Nemisis-container { text-align: center; margin: 40px 0; }
-        .IMC-Fan-container { text-align: center; margin: 40px 0; }
-        .comics-container { text-align: center; margin: 40px 0; }
-        .payment-container { text-align: center; margin: 40px 0; }
-        .final-btn {
-            background-color: #0F5132;
-            color: white;
-            padding: 15px 30px;
-            text-decoration: none;
-            border-radius: 10px;
-            font-weight: bold;
-            font-size: 1.1rem;
-            transition: background-color 0.3s, color 0.3s;
-            display: inline-block;
+        .final-container, .IMC-Nemisis-container, .IMC-Fan-container, .comics-container, .payment-container { 
+            text-align: center; 
+            margin: 40px 0; 
         }
-        .nemisis-btn {
-            background-color: #0F5132;
-            color: white;
-            padding: 15px 30px;
-            text-decoration: none;
-            border-radius: 10px;
-            font-weight: bold;
-            font-size: 1.1rem;
-            transition: background-color 0.3s, color 0.3s;
-            display: inline-block;
-        }  
-         .fan-btn {
-            background-color: #0F5132;
-            color: white;
-            padding: 15px 30px;
-            text-decoration: none;
-            border-radius: 10px;
-            font-weight: bold;
-            font-size: 1.1rem;
-            transition: background-color 0.3s, color 0.3s;
-            display: inline-block;
-        }       
-        .comics-btn {
-            background-color: #0F5132;
-            color: white;
-            padding: 15px 30px;
-            text-decoration: none;
-            border-radius: 10px;
-            font-weight: bold;
-            font-size: 1.1rem;
-            transition: background-color 0.3s, color 0.3s;
-            display: inline-block;
-        }        
-        .bank-btn {
+        .final-btn, .nemisis-btn, .fan-btn, .comics-btn, .bank-btn {
             background-color: #0F5132;
             color: white;
             padding: 15px 30px;
@@ -439,17 +408,7 @@
         .nemisis-btn:hover { background-color: #9F2B68; color: white; }
         .fan-btn:hover { background-color: #FFB6C1; color: white; }
 
-        .first-box {
-            margin-top: 50px;
-            background: rgba(0, 20, 10, 0.85); 
-            padding: 20px;
-            border-radius: 15px;
-            max-width: 600px;
-            margin: 50px auto 0 auto;
-            text-align: center;
-        }
-        .second-box {
-            margin-top: 50px;
+        .first-box, .second-box {
             background: rgba(0, 20, 10, 0.85); 
             padding: 20px;
             border-radius: 15px;
@@ -462,8 +421,7 @@
         .first-box a { color: #ffffff; text-decoration: none; }
         .first-box a:hover { color: #058743; }
 
-        .contact-item { margin: 10px 0; font-size: 1.1rem; }
-        .yt { margin: 10px 0; font-size: 1.1rem; }
+        .contact-item, .yt { margin: 10px 0; font-size: 1.1rem; }
         
         .sword-line {
             border: none;
@@ -474,8 +432,6 @@
             border-radius: 50%;
             width: 90%;
         }
-
-        .copyright { margin-top: 15px; font-size: 0.9rem; color: #888; }
 
         li:hover .bl { color: #B9FF66; }
         li:hover .bm { color: #FFFF00; }
@@ -832,27 +788,29 @@
             box-shadow: 0 0 10px #39FF14;
         }
         @keyframes bladeStrike {
-        to { stroke-dashoffset: 0; }
+            to { stroke-dashoffset: 0; }
         }
         .strike-line {
-         animation: bladeStrike 0.5s cubic-bezier(0.65, 0, 0.35, 1) forwards;
-         }
+            animation: bladeStrike 0.5s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+        }
     </style>
 </head>
 <body>
     <hr class="sword-line">
     <h1>Indice Mo Cash Infinity Bots</h1>
     <hr class="sword-line">
-        <div class="glass-card max-w-3xl w-full rounded-2xl p-6 md:p-10 mb-16 md:mb-20 relative overflow-hidden group">
-            <div class="absolute -top-20 -right-20 w-40 h-40 bg-[#058743] rounded-full blur-[80px] opacity-20 group-hover:opacity-40 transition-opacity duration-700"></div>
-            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#02592d] via-[#09a855] to-[#02592d]"></div>
-            
-            <h2 class="font-cinzel text-lg md:text-xl text-[#09a855] tracking-widest uppercase mb-4 text-center font-bold">Mission:</h2>
-            
-            <p class="text-base sm:text-lg md:text-xl text-gray-300 text-center leading-relaxed font-light italic">
-                "The reason for the creation of the IMCBOTS is to make trading easy and possible for anyone and everyone that wishes to be safely be profitable off the markets."
-            </p>
-        </div>   
+
+    <!-- UPDATED MISSION BOX -->
+    <div class="glass-card max-w-3xl w-full mx-auto rounded-2xl p-6 md:p-10 my-8 relative overflow-hidden group">
+        <div class="absolute -top-20 -right-20 w-40 h-40 bg-[#058743] rounded-full blur-[80px] opacity-20 group-hover:opacity-40 transition-opacity duration-700"></div>
+        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#02592d] via-[#09a855] to-[#02592d]"></div>
+        
+        <h2 class="font-cinzel text-lg md:text-xl text-[#09a855] tracking-widest uppercase mb-4 text-center font-bold">Mission:</h2>
+        
+        <p class="text-base sm:text-lg md:text-xl text-gray-300 text-center leading-relaxed font-light italic">
+            "The reason for the creation of the IMCBOTS is to make trading easy and possible for anyone and everyone that wishes to safely be profitable off the markets."
+        </p>
+    </div>   
     <hr class="sword-line">
 
     <div class="bio-container" onclick="toggleBio()">
@@ -867,20 +825,18 @@
             </ul>
             <hr class="sword-line">
             <div class="image-zoom-wrapper">
-  
                 <!-- The Scrollable Container -->
                 <div class="criteria-container">
                     <img src="btrls.png" class="crtr" alt="Trading Info">
                 </div>
-            
             </div>            
             <hr class="sword-line">
-            <div style = "text-align: center;">
+            <div style="text-align: center;">
             <strong style="color: #058743; text-decoration: underline;">BOTS' PERFORMANCE:</strong>
             </div> 
             <hr class="sword-line">
              <ul>
-                <li><strong>Consolidation Avoidence:</strong> Some IMCBots are built to avoid trading during high consolidation zones, minimizing  losses.</li>
+                <li><strong>Consolidation Avoidence:</strong> Some IMCBots are built to avoid trading during high consolidation zones, minimizing losses.</li>
                 <li><strong>Session-Based Execution:</strong> Engineered to operate effectively during active trading sessions to ensure optimal liquidity and trade fulfillment.</li>
                 <li><strong>Peak Momentum Targeting:</strong> Highly recommended for deployment strictly on Tuesdays, Wednesdays, and Thursdays to capitalize on peak market volume and consistent directional trends.</li>
                 <li><strong>Suggested Trading Markets:</strong> Gold, Silver, Oil, Nasdaq, Dax, Synthetics. Otherwise use markets of high value in terms of the volumes of investors(Markets that generate consistent long body candle sticks).</li>
@@ -903,12 +859,10 @@
              </div>
             <hr class="sword-line">
             <div class="image-zoom-wrapper">
-
                 <!-- The Scrollable Container -->
                 <div class="criteria-container">
                     <img src="images/btscrtr.png" class="crtr" alt="Trading Info">
                 </div>
-            
             </div>
             <br>
              <hr class="sword-line">
@@ -917,12 +871,10 @@
              </div>
             <hr class="sword-line">
             <div class="image-zoom-wrapper">
-  
                 <!-- The Scrollable Container -->
                 <div class="criteria-container">
                     <img src="tfs.png" class="crtr" alt="Trading Info">
                 </div>
-            
             </div>
             <br>
             <hr class="sword-line">
@@ -936,8 +888,8 @@
             </div>
             <hr class="sword-line">
             <br>
-            <div style = "text-align: center;">
-             <strong style="color: #058743; text-decoration: underline; ">BOTS' DESCRIPTIONS:</strong>
+            <div style="text-align: center;">
+             <strong style="color: #058743; text-decoration: underline;">BOTS' DESCRIPTIONS:</strong>
             </div>
             <hr class="sword-line">
             <ul>
@@ -971,12 +923,10 @@
         <div class="botuse-content" id="botuseContent">
             <hr class="sword-line">
             <div class="image-zoom-wrapper">
-
                 <!-- The Scrollable Container -->
                 <div class="criteria-container">
                     <img src="BTSUMNL.png" class="crtr" alt="Trading Info">
                 </div>
-            
             </div>
             <hr class="sword-line">
         </div>   
@@ -1080,7 +1030,7 @@
         <div class="bio-header" id="ownerHeader">About The Owner ▾</div>
         <div class="bio-content" id="ownerContent">
             <hr class="sword-line">
-            <div style = "text-align: center;">
+            <div style="text-align: center;">
             <strong style="color: #058743; text-decoration: underline;">The Success Story:</strong>
             </div>
             <hr class="sword-line">
@@ -1098,7 +1048,7 @@
             </ul>
             <hr class="sword-line">
             <br>
-            <div style = "text-align: center;">
+            <div style="text-align: center;">
             <strong style="color:#058743; text-decoration: underline;">Showcase of my successful trading before the bots:</strong>
             </div>
             <hr class="sword-line">
@@ -1128,7 +1078,7 @@
     <div class="risk-container">
         <div class="risk-headers">
             <span class="safest">Safest</span>
-            <span class="bots-middle" style = "text-align: center; font-size: 16px;" >BOTS'--RISK--SCALE</span>
+            <span class="bots-middle" style="text-align: center; font-size: 16px;">BOTS'--RISK--SCALE</span>
             <span class="riskiest">Riskiest</span>
         </div>
         <div class="risk-scale">
@@ -1265,12 +1215,10 @@
     <hr class="sword-line">
     <div class="second-box">
         <div class="image-zoom-wrapper">
-
          <!-- The Scrollable Container -->
          <div class="criteria-container">
              <img src="imcsign.png" class="crtr" alt="Signature of IMC">
          </div>
-            
         </div>
     </div>
     </footer>
@@ -1278,7 +1226,6 @@
 
     <div id="ai-widget-container">
         <div class="ai-core-orb" onclick="toggleAIChat()">
-            
             <svg viewBox="0 0 100 100">
                 <defs>
                     <filter id="emeraldGlow" x="-50%" y="-50%" width="200%" height="200%">
@@ -1292,22 +1239,15 @@
 
                 <path d="M 60 50 L 70 80 L 40 80 L 45 50 Z" fill="#011508" stroke="#058743" stroke-width="1.5"/>
                 <path d="M 35 80 C 35 60 75 60 75 80 Z" fill="#0F5132" stroke="#058743" stroke-width="2"/>
-
                 <path d="M 55 35 L 55 60 L 35 55 L 30 45 L 45 35 Z" fill="#0a0a0a" stroke="#058743" stroke-width="1.5"/>
-
                 <circle cx="40" cy="45" r="2.5" fill="#39FF14" filter="url(#emeraldGlow)"/>
-                
                 <path d="M 35 42 L 45 44" stroke="#058743" stroke-width="1.5" stroke-linecap="round"/>
-
                 <path d="M 32 52 L 40 54" stroke="#058743" stroke-width="1" stroke-linecap="round"/>
-
                 <path d="M 5 45 Q 45 30 85 45 L 55 10 Z" fill="#022411" stroke="#058743" stroke-width="2" stroke-linejoin="round"/>
-                
                 <line x1="55" y1="10" x2="25" y2="40" stroke="#058743" stroke-width="1"/>
                 <line x1="55" y1="10" x2="45" y2="35" stroke="#058743" stroke-width="1"/>
                 <line x1="55" y1="10" x2="70" y2="40" stroke="#058743" stroke-width="1"/>
             </svg>
-            
             <span class="blade-text">Blade</span>
         </div>
         
@@ -1400,20 +1340,14 @@ const battlePlayer = document.getElementById('battlePlayer');
 function playNextBattleVideo() {
     if (!battlePlayer || battlePlaylist.length === 0) return;
 
-    // Smoothly cycle to the next video source index
     currentBattleIdx = (currentBattleIdx + 1) % battlePlaylist.length;
-
-    // Update source, force reload matrix, and engage playback
     battlePlayer.src = battlePlaylist[currentBattleIdx];
     battlePlayer.load();
     battlePlayer.play().catch(e => console.log("Playback transition interrupted:", e));
 }
 
 if (battlePlayer) {
-    // Fire next track as soon as the current asset finishes its cycle
     battlePlayer.addEventListener('ended', playNextBattleVideo);
-    
-    // Safely kick off initial autoplay framework
     battlePlayer.play().catch(e => console.log("Initial autoplay blocked by system:", e));
 }
 
@@ -1583,19 +1517,19 @@ if (battlePlayer) {
     }
 
 /* --- INTENSE COMBAT TICK-TAC-TOE ENGINE --- */
-    let userSide = '';      // 'Bulls' or 'Bears'
-    let computerSide = '';  // 'Bears' or 'Bulls'
-    let userIcon = '';      // '🐂' or '🐻'
-    let computerIcon = '';  // '🐻' or '🐂'
+    let userSide = '';
+    let computerSide = '';
+    let userIcon = '';
+    let computerIcon = '';
     let tttBoard = ['', '', '', '', '', '', '', '', ''];
     let isGameRunning = false;
     let currentRound = 1;
-    let userWins = 0;       // Tracks user victories
-    let userLosses = 0;     // Tracks user defeats
+    let userWins = 0;
+    let userLosses = 0;
 
     function launchTicTacToe() {
         currentRound = 1;
-        userWins = 0;       // Reset score on new launch
+        userWins = 0;
         userLosses = 0;
         const chatBody = document.querySelector('.ai-chat-body');
         const aiOptions = document.getElementById('aiOptions');
@@ -1675,16 +1609,13 @@ if (battlePlayer) {
         `;
     }
 
-    
     function drawWinningLine(combo, winner) {
         const grid = document.getElementById('tttGridMaster');
         if (!grid) return;
 
-        // Determine colors based on the winner
         const lineColor = winner === 'Bulls' ? '#39FF14' : '#FF0000';
         const glow = winner === 'Bulls' ? 'drop-shadow(0 0 10px #39FF14)' : 'drop-shadow(0 0 10px #FF0000)';
 
-        // Calculate grid coordinates for the line start and end
         const startIdx = combo[0];
         const endIdx = combo[2];
 
@@ -1698,7 +1629,6 @@ if (battlePlayer) {
         const endX = (endCol * 33.33) + 16.66;
         const endY = (endRow * 33.33) + 16.66;
 
-        // Generate the SVG overlay
         const svgHTML = `
             <svg width="100%" height="100%" style="position:absolute; top:0; left:0; pointer-events:none; z-index:20; filter: ${glow};">
                 <line x1="${startX}%" y1="${startY}%" x2="${endX}%" y2="${endY}%"
@@ -1718,10 +1648,9 @@ if (battlePlayer) {
 
         const userWinLine = checkWinStatus(userIcon);
         if(userWinLine) {
-            isGameRunning = false; // Stop further clicks
-            userWins++;            // Increment user victories
+            isGameRunning = false;
+            userWins++;
             drawWinningLine(userWinLine, userSide);
-            // Delay the terminal overlay so the user sees the strike
             setTimeout(() => triggerTerminalOverlay(userSide), 1000);
             return;
         }
@@ -1773,7 +1702,7 @@ if (battlePlayer) {
         const compWinLine = checkWinStatus(computerIcon);
         if(compWinLine) {
             isGameRunning = false;
-            userLosses++;         // Increment user defeats
+            userLosses++;
             drawWinningLine(compWinLine, computerSide);
             setTimeout(() => triggerTerminalOverlay(computerSide), 1000);
             return;
@@ -1786,7 +1715,6 @@ if (battlePlayer) {
         isGameRunning = true;
     }
 
-    
     function checkWinStatus(icon) {
         const winningLines = [
             [0,1,2], [3,4,5], [6,7,8],
@@ -1797,10 +1725,10 @@ if (battlePlayer) {
         for (let i = 0; i < winningLines.length; i++) {
             const [a, b, c] = winningLines[i];
             if (tttBoard[a] === icon && tttBoard[b] === icon && tttBoard[c] === icon) {
-                return winningLines[i]; // Return the exact line that won
+                return winningLines[i];
             }
         }
-        return null; // Return null if no win
+        return null;
     }
 
     function triggerTerminalOverlay(winner) {
